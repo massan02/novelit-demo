@@ -13,11 +13,12 @@
 `manifest`の例（イメージ）
 ```json
 {
-  "本文": "sha256:abc...",
-  "アウトライン": "sha256:def...",
-  "プロット": "sha256:123..."
+  "本文": "abc...",
+  "アウトライン": "def...",
+  "プロット": "123..."
 }
 ```
+※ 値は `Content.contentHash`（SHA-256のhex文字列）を入れる。
 
 ## CloudKitの基本部品（CKAsset以外も含む）
 CloudKitはざっくり「レコード（小さめの構造化データ）」と「アセット（大きめのファイル）」を組み合わせて保存する。
@@ -76,7 +77,7 @@ CloudKitはざっくり「レコード（小さめの構造化データ）」と
 - `updatedAt`
 
 ### `Content`（実体＝本文などの内容）
-- `contentHash`（例: SHA-256のhex。重複排除キー）
+- `contentHash`（例: `e3b0...`。SHA-256のlowercase hex（64文字）。重複排除キー）
 - `compression`（`gzip`で固定）
 - `rawByteCount`
 - `compressedByteCount`
@@ -131,7 +132,7 @@ CloudKitはざっくり「レコード（小さめの構造化データ）」と
 
 ## 決めたこと（MVP）
 - 圧縮: `gzip`
-- ハッシュ: `SHA-256`（`contentHash`としてhex文字列で保存）
+- ハッシュ: `SHA-256`（`contentHash`としてlowercase hex（64文字）で保存）
 - `manifest`: 圧縮JSONを `CKAsset` として保存
 - DB: `private`
 

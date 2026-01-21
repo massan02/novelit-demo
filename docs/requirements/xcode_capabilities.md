@@ -15,5 +15,4 @@
 
 ## 3) 想定する挙動（MVP）
 - 端末がiCloud未サインイン: アプリ利用不可（設定へ誘導）
-- iCloud/CloudKitが無効: ローカル限定で動作
-
+- iCloud/CloudKitが無効（端末はiCloudサインイン済み）: ローカル限定で動作
